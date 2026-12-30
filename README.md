@@ -2,7 +2,7 @@
 
 Webapps is Web-based discovery tools for finding niche sites worth bookmarking.
 
-[![GitHub](https://img.shields.io/badge/GitHub-Savage404E%2FWebapps-181717?style=for-the-badge&logo=github)](https://github.com/Savage404E/Webapps) [![API Repository](https://img.shields.io/badge/FREE-WEBSITES-green?style=for-the-badge)](https://github.com/Savage404E/WEBSITES)
+[![GitHub](https://img.shields.io/badge/GitHub-Savage404E%2FWebapps-181717?style=for-the-badge&logo=github)](https://github.com/Savage404E/Webapps) [![API Repository](https://img.shields.io/badge/FREE-WEBSITES-green?style=for-the-badge)](https://github.com/Savage404E/webapps)
 
 ## Features
 
