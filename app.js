@@ -1,3 +1,5 @@
+const excludedCategories = new Set(["Lifestyle", "Travel", "Food & Drink", "Design", "Gaming"]);
+
 const websites = [
   { name: "Notion", category: "Productivity", description: "One workspace for your notes, plans, and big ideas.", rating: "4.9", visits: "2.4k", icon: "N", colors: ["#eeeaff", "#6957c8"], url: "https://www.notion.so", tag: "Popular", added: 1 },
   { name: "Figma", category: "Design", description: "Bring your best ideas to life, together.", rating: "4.9", visits: "1.9k", icon: "F", colors: ["#fff0e9", "#e77758"], url: "https://www.figma.com", tag: "Popular", added: 2 },
@@ -26,7 +28,6 @@ const websites = [
   { name: "YouTube", category: "Entertainment", description: "Watch, learn, and discover videos from around the world.", rating: "4.9", visits: "3.4k", icon: "▶", colors: ["#fff0f0", "#e32d2d"], url: "https://www.youtube.com", tag: "Popular", added: 25 },
   { name: "Netflix", category: "Entertainment", description: "Explore series, films, and documentaries.", rating: "4.8", visits: "2.7k", icon: "N", colors: ["#fff0f0", "#db202c"], url: "https://www.netflix.com", tag: "Popular", added: 26 },
   { name: "Twitch", category: "Gaming", description: "Watch live gaming, esports, and creator streams.", rating: "4.8", visits: "2.5k", icon: "▣", colors: ["#f1ebff", "#7650d8"], url: "https://www.twitch.tv", tag: "Popular", added: 27 },
-  { name: "YouTube Gaming", category: "Gaming", description: "Find gaming livestreams and videos on YouTube.", rating: "4.7", visits: "1.8k", icon: "▶", colors: ["#fff0f0", "#e32d2d"], url: "https://www.youtube.com/gaming", tag: "Popular", added: 28 },
   { name: "Steam", category: "Gaming", description: "Browse and play games from the Steam library.", rating: "4.8", visits: "2.3k", icon: "S", colors: ["#eaf0f7", "#315475"], url: "https://store.steampowered.com", tag: "Popular", added: 29 },
   { name: "Epic Games Store", category: "Gaming", description: "Discover PC games, new releases, and free games.", rating: "4.6", visits: "1.4k", icon: "E", colors: ["#eeeeef", "#303039"], url: "https://store.epicgames.com", tag: "Popular", added: 30 },
   { name: "Xbox Cloud Gaming", category: "Gaming", description: "Play a selection of games by streaming in your browser.", rating: "4.6", visits: "1.2k", icon: "X", colors: ["#eaf6ed", "#2c9b4b"], url: "https://www.xbox.com/play", tag: "New", added: 31 },
@@ -51,45 +52,117 @@ const websites = [
   { name: "Replit", category: "Developer tools", description: "Write, run, and share code in your browser.", rating: "4.6", visits: "1.1k", icon: "R", colors: ["#f2edff", "#7248c7"], url: "https://replit.com", tag: "Popular", added: 50 },
   { name: "Roblox", category: "Gaming", description: "Play and create games in a shared online world.", rating: "4.6", visits: "2.1k", icon: "◇", colors: ["#f0f0f2", "#34343b"], url: "https://www.roblox.com", tag: "Popular", added: 51 },
   { name: "itch.io", category: "Gaming", description: "Discover independent games from creators.", rating: "4.5", visits: "780", icon: "i", colors: ["#fff0ef", "#d34b50"], url: "https://itch.io", tag: "New", added: 52 }
+].filter((site) => !excludedCategories.has(site.category));
+
+const productivitySites = [
+  ["Todoist", "Clean, fast to-do list and task manager with natural-language due dates.", "https://todoist.com", "✓"],
+  ["Trello", "Visual Kanban boards for organizing personal tasks or team projects.", "https://trello.com", "T"],
+  ["ClickUp", "All-in-one project management platform with tasks, docs, and goals.", "https://clickup.com", "C"],
+  ["Asana", "Structured workflow and project tracker built for team coordination.", "https://asana.com", "A"],
+  ["monday.com", "Customizable work operating system for tracking projects and deadlines.", "https://monday.com", "m"],
+  ["Sunsama", "Guided daily planner that pulls tasks from other tools onto your calendar.", "https://www.sunsama.com", "S"],
+  ["Notion", "Flexible block-based workspace for notes, wikis, and databases.", "https://www.notion.so", "N"],
+  ["Obsidian", "Markdown-based note-taking app that links ideas into a personal knowledge graph.", "https://obsidian.md", "O"],
+  ["Evernote", "Classic digital notebook for saving notes, web clips, and documents.", "https://evernote.com", "E"],
+  ["Craft", "Design-focused document editor and note organizer.", "https://www.craft.do", "C"],
+  ["Google Drive", "Cloud storage paired with real-time collaborative docs, sheets, and slides.", "https://drive.google.com", "△"],
+  ["Google Calendar", "Essential scheduling and time-blocking tool across devices.", "https://calendar.google.com", "31"],
+  ["Calendly", "Automated meeting scheduler that eliminates back-and-forth emails.", "https://calendly.com", "C"],
+  ["Toggl Track", "Simple one-click time tracker for freelancers and teams.", "https://toggl.com/track/", "T"],
+  ["Clockify", "Free time tracker and timesheet app for logging work hours.", "https://clockify.me", "C"],
+  ["RescueTime", "Automatic screen-time tracker that analyzes where your digital hours go.", "https://www.rescuetime.com", "R"],
+  ["Flocus", "Aesthetic browser dashboard combining Pomodoro timers, tasks, and ambient themes.", "https://flocus.com", "F"],
+  ["Noisli", "Customizable ambient sound mixer to block distractions and boost focus.", "https://www.noisli.com", "N"],
+  ["Freedom", "Cross-device website and app blocker for deep work sessions.", "https://freedom.to", "F"]
 ];
+
+const productivityNames = new Set(productivitySites.map(([name]) => name));
+for (let index = websites.length - 1; index >= 0; index -= 1) {
+  if (websites[index].category === "Productivity" || productivityNames.has(websites[index].name)) {
+    websites.splice(index, 1);
+  }
+}
+productivitySites.forEach(([name, description, url, icon], index) => {
+  websites.push({
+    name,
+    category: "Productivity",
+    description,
+    rating: (4.6 + (index % 4) * 0.1).toFixed(1),
+    visits: String(520 + ((index * 137) % 1900)),
+    icon,
+    colors: ["#eef3ff", "#557fc2"],
+    url,
+    tag: index < 3 ? "New" : "Popular",
+    added: websites.length + 1
+  });
+});
+
+const gamingSites = [
+  ["GOG.com", "Discover DRM-free PC games and classic titles.", "https://www.gog.com", "G"],
+  ["Steam", "Browse and play games from the Steam library.", "https://store.steampowered.com", "S"],
+  ["Epic Games", "Discover PC games, new releases, and free games.", "https://store.epicgames.com", "E"],
+  ["JioGames", "Explore games, esports, and cloud gaming from Jio.", "https://www.jiogames.com", "J"],
+  ["VALORANT", "Play VALORANT, a competitive 5v5 character-based tactical shooter.", "https://playvalorant.com", "V"],
+  ["Fortnite", "Play Fortnite and explore its creative experiences.", "https://www.fortnite.com", "F"],
+  ["Roblox", "Play and create games in a shared online world.", "https://www.roblox.com", "R"],
+  ["War Thunder", "Play a free-to-play combat game featuring vehicles across land, sea, and air.", "https://warthunder.com", "W"],
+  ["Poki", "Play thousands of instant browser games.", "https://poki.com", "P"],
+  ["CrazyGames", "Play browser-based multiplayer, .io, shooter, and driving games.", "https://www.crazygames.com", "C"],
+  ["itch.io", "Discover indie games, prototypes, and browser-playable projects.", "https://itch.io", "i"],
+  ["Playhop", "Play instant browser games across action, simulation, and puzzles.", "https://playhop.com", "P"],
+  ["Kongregate", "Play idle, strategy, and role-playing browser games.", "https://www.kongregate.com", "K"],
+  ["Armor Games", "Play curated indie, strategy, and adventure browser games.", "https://armorgames.com", "A"],
+  ["Newgrounds", "Explore indie browser games, animations, and music.", "https://www.newgrounds.com", "N"],
+  ["Addicting Games", "Play arcade, puzzle, and action games online.", "https://www.addictinggames.com", "A"],
+  ["Arkadium", "Play card, word, puzzle, and classic casual games.", "https://www.arkadium.com", "A"],
+  ["GameTop", "Download full-version PC games for offline play.", "https://www.gametop.com", "G"]
+];
+
+gamingSites.forEach(([name, description, url, icon], index) => {
+  websites.push({
+    name,
+    category: "Gaming",
+    description,
+    rating: (4.6 + (index % 4) * 0.1).toFixed(1),
+    visits: String(520 + ((index * 137) % 1900)),
+    icon,
+    colors: ["#f0ebff", "#7655cf"],
+    url,
+    tag: index < 3 ? "New" : "Popular",
+    added: websites.length + 1
+  });
+});
 
 const catalogStyles = {
   Productivity: ["#eef3ff", "#557fc2"],
-  Design: ["#fff0e8", "#db8059"],
   Learning: ["#eaf3ff", "#5784c9"],
   Entertainment: ["#fff0f2", "#db697c"],
   Gaming: ["#f0ebff", "#7655cf"],
-  Lifestyle: ["#fff5df", "#c49338"],
   "Developer tools": ["#f1edfc", "#7965bd"],
   "Anime & Manga": ["#fff0f4", "#d95785"],
   "Movies & TV": ["#edf2ff", "#536fc4"],
   Music: ["#f4edff", "#8a58c8"],
   "Social & Community": ["#eaf7f6", "#328f87"],
   "News & Media": ["#fff4e8", "#ca7b36"],
-  Shopping: ["#fff0eb", "#d76e4e"],
-  Travel: ["#eaf5ff", "#4288bd"],
-  "Food & Drink": ["#f4f6e8", "#81923c"]
+  Shopping: ["#fff0eb", "#d76e4e"]
 };
 
 const categorySiteCounts = {
-  Productivity: 34,
-  Design: 35,
+  Productivity: 19,
   Learning: 36,
   Entertainment: 33,
-  Gaming: 50,
-  Lifestyle: 32,
+  Gaming: 18,
   "Developer tools": 45,
   "Anime & Manga": 30,
   "Movies & TV": 38,
   Music: 35,
   "Social & Community": 40,
   "News & Media": 32,
-  Shopping: 36,
-  Travel: 39,
-  "Food & Drink": 44
+  Shopping: 36
 };
 
 function addWebsites(category, entries) {
+  if (excludedCategories.has(category) || category === "Productivity") return;
   const existingCount = websites.filter((site) => site.category === category).length;
   const entriesToAdd = entries.slice(0, Math.max(0, categorySiteCounts[category] - existingCount));
   entriesToAdd.forEach(([name, description, url, icon], index) => {
@@ -791,6 +864,25 @@ let limit = 6;
 let showHomeSections = true;
 const savedSites = new Set(JSON.parse(localStorage.getItem("webapps-saved") || "[]"));
 
+const viewRoutes = {
+  "For you": "/",
+  Trending: "/Trending",
+  "New & notable": "/New-notable",
+  Saved: "/Saved"
+};
+
+function getViewFromRoute() {
+  const path = window.location.pathname.replace(/\/+/g, "/").replace(/\/$/, "") || "/";
+  return Object.keys(viewRoutes).find((view) => viewRoutes[view] === path) || "For you";
+}
+
+function updateViewRoute(view) {
+  const route = viewRoutes[view];
+  if (window.location.pathname !== route) {
+    window.history.pushState({ view }, "", route);
+  }
+}
+
 function renderWebsiteCards(sites) {
   return sites.map((site) => `
     <article class="website-card">
@@ -876,8 +968,27 @@ function renderWebsites() {
   websiteSection.hidden = showDiscovery;
   if (showDiscovery) renderDiscoverySections();
   emptyState.hidden = results.length !== 0;
+  const emptyIcon = document.querySelector("#empty-icon");
+  const emptyTitle = document.querySelector("#empty-title");
+  const emptyDescription = document.querySelector("#empty-description");
+  const clearFilters = document.querySelector("#clear-filters");
+  if (currentView === "Saved") {
+    emptyIcon.textContent = "♡";
+    emptyTitle.textContent = "No saved apps yet";
+    emptyDescription.textContent = "Tap the heart on an app to keep it here.";
+    clearFilters.hidden = true;
+  } else {
+    emptyIcon.textContent = "✿";
+    emptyTitle.textContent = "No websites found just yet";
+    emptyDescription.textContent = "Try a different search or explore another category.";
+    clearFilters.hidden = false;
+  }
   grid.hidden = results.length === 0;
-  viewAllWrap.hidden = showDiscovery || results.length <= limit;
+  viewAllWrap.hidden = showDiscovery || currentView === "Trending" || currentView === "New & notable" || results.length <= 6;
+  const viewAllButton = document.querySelector("#view-all");
+  viewAllButton.innerHTML = limit >= results.length
+    ? 'Show less <span>↑</span>'
+    : 'Show more <span>↓</span>';
   savedCount.textContent = savedSites.size;
 }
 
@@ -905,8 +1016,11 @@ function updateHeading() {
 function selectCategory(category, showAll = false) {
   selectedCategory = category;
   currentView = "For you";
+  document.body.dataset.view = currentView;
   showHomeSections = false;
-  categorySection.hidden = false;
+  categorySection.dataset.context = "category";
+  categorySection.hidden = true;
+  document.querySelector("#hero").hidden = false;
   limit = showAll ? websites.length : 6;
   document.querySelectorAll(".category-link").forEach((button) => button.classList.toggle("selected", button.dataset.category === category));
   document.querySelectorAll(".nav-link").forEach((button) => button.classList.toggle("active", button.dataset.view === "For you"));
@@ -918,13 +1032,18 @@ function selectCategory(category, showAll = false) {
 function selectView(view, showAll = false) {
   currentView = view;
   selectedCategory = "All";
-  showHomeSections = view === "For you" || (view === "Trending" && !showAll);
+  showHomeSections = view === "For you";
   limit = showAll ? websites.length : 6;
-  categorySection.hidden = view === "Saved" || view === "New & notable";
+  document.body.dataset.view = view;
+  categorySection.hidden = view !== "For you";
+  categorySection.dataset.context = view === "For you" ? "home" : "none";
+  document.querySelector("#hero").hidden = view === "Saved" || view === "New & notable";
   document.querySelectorAll(".nav-link").forEach((link) => link.classList.toggle("active", link.dataset.view === view));
   document.querySelectorAll(".category-link").forEach((link) => link.classList.toggle("selected", link.dataset.category === "All"));
   updateHeading();
   renderWebsites();
+  updateViewRoute(view);
+  document.querySelector("#websites").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 document.querySelectorAll(".category-link, .mood-card").forEach((button) => {
@@ -934,6 +1053,8 @@ document.querySelectorAll(".category-link, .mood-card").forEach((button) => {
 document.querySelectorAll(".nav-link").forEach((button) => {
   button.addEventListener("click", () => selectView(button.dataset.view));
 });
+
+window.addEventListener("popstate", () => selectView(getViewFromRoute()));
 
 document.querySelector("#hero-pagination").addEventListener("click", (event) => {
   const arrow = event.target.closest("[data-step]");
@@ -988,7 +1109,7 @@ discoverySections.addEventListener("click", (event) => {
 });
 
 document.querySelector("#view-all").addEventListener("click", () => {
-  limit = websites.length;
+  limit = limit >= websites.length ? 6 : websites.length;
   renderWebsites();
 });
 document.querySelector("#random-website-link").addEventListener("click", (event) => {
@@ -996,7 +1117,6 @@ document.querySelector("#random-website-link").addEventListener("click", (event)
   event.currentTarget.href = site.url;
   event.currentTarget.setAttribute("aria-label", `Discover ${site.name}`);
 });
-document.querySelector("#all-categories").addEventListener("click", () => selectCategory("All"));
 document.querySelector("#clear-filters").addEventListener("click", () => {
   searchInput.value = "";
   query = "";
@@ -1031,5 +1151,4 @@ document.querySelector("#copyright-year").textContent = new Date().getFullYear()
 showFeaturedWebsite(currentFeatureIndex, 1, false);
 startFeatureRotation();
 updateCategoryCounts();
-updateHeading();
-renderWebsites();
+selectView(getViewFromRoute());

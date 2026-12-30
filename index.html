@@ -8,7 +8,8 @@
       name="description"
       content="Discover useful websites, handpicked for the way you work, learn, and play."
     />
-    <title>Web Apps — A better place to find your next favorite</title>
+    <title>Webapps — A better place to find your next favorite</title>
+    <link rel="icon" type="image/svg+xml" href="logo.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -20,8 +21,8 @@
   <body>
     <div class="app-shell">
       <aside class="sidebar" id="sidebar">
-        <a class="brand" href="#" aria-label="Web Apps home">
-          <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+        <a class="brand" href="#" aria-label="Webapps home">
+          <img class="brand-mark" src="logo.svg" alt="" width="23" height="23" />
           <span>web<span class="brand-light">apps</span></span>
         </a>
 
@@ -37,11 +38,9 @@
         <nav class="category-nav" aria-label="Website categories">
           <button class="category-link selected" data-category="All"><span class="category-dot all-dot">✦</span> All websites <span class="category-count" data-count-category="All"></span></button>
           <button class="category-link" data-category="Productivity"><span class="category-dot productivity-dot">✳</span> Productivity <span class="category-count" data-count-category="Productivity"></span></button>
-          <button class="category-link" data-category="Design"><span class="category-dot design-dot">◒</span> Design &amp; creativity <span class="category-count" data-count-category="Design"></span></button>
           <button class="category-link" data-category="Learning"><span class="category-dot learning-dot">⌘</span> Learning <span class="category-count" data-count-category="Learning"></span></button>
           <button class="category-link" data-category="Entertainment"><span class="category-dot entertainment-dot">▶</span> Entertainment <span class="category-count" data-count-category="Entertainment"></span></button>
           <button class="category-link" data-category="Gaming"><span class="category-dot gaming-dot">♢</span> Gaming <span class="category-count" data-count-category="Gaming"></span></button>
-          <button class="category-link" data-category="Lifestyle"><span class="category-dot lifestyle-dot">✿</span> Lifestyle <span class="category-count" data-count-category="Lifestyle"></span></button>
           <button class="category-link" data-category="Developer tools"><span class="category-dot developer-dot">&lt;/&gt;</span> Developer tools <span class="category-count" data-count-category="Developer tools"></span></button>
           <button class="category-link" data-category="Anime &amp; Manga"><span class="category-dot anime-dot">✧</span> Anime &amp; Manga <span class="category-count" data-count-category="Anime &amp; Manga"></span></button>
           <button class="category-link" data-category="Movies &amp; TV"><span class="category-dot movies-dot">▶</span> Movies &amp; TV <span class="category-count" data-count-category="Movies &amp; TV"></span></button>
@@ -49,8 +48,6 @@
           <button class="category-link" data-category="Social &amp; Community"><span class="category-dot social-dot">◎</span> Social &amp; Community <span class="category-count" data-count-category="Social &amp; Community"></span></button>
           <button class="category-link" data-category="News &amp; Media"><span class="category-dot news-dot">▤</span> News &amp; Media <span class="category-count" data-count-category="News &amp; Media"></span></button>
           <button class="category-link" data-category="Shopping"><span class="category-dot shopping-dot">◇</span> Shopping <span class="category-count" data-count-category="Shopping"></span></button>
-          <button class="category-link" data-category="Travel"><span class="category-dot travel-dot">↗</span> Travel <span class="category-count" data-count-category="Travel"></span></button>
-          <button class="category-link" data-category="Food &amp; Drink"><span class="category-dot food-dot">✿</span> Food &amp; Drink <span class="category-count" data-count-category="Food &amp; Drink"></span></button>
         </nav>
 
         <section class="curious-section" aria-label="Curious websites">
@@ -84,7 +81,7 @@
         </header>
 
         <div class="page-content">
-          <section class="hero" aria-label="Featured website">
+          <section class="hero" id="hero" aria-label="Featured website">
             <div class="hero-copy">
               <div class="feature-slide" id="feature-slide">
                 <div class="feature-label"><span>✦</span> <span id="featured-label">A RANDOM PICK FOR YOU</span></div>
@@ -135,23 +132,22 @@
               <div>
                 <h2>Explore by mood <span>✳</span></h2>
               </div>
-              <button class="text-button" id="all-categories">All categories <span>→</span></button>
             </div>
             <div class="category-cards">
               <button class="mood-card mood-productivity" data-category="Productivity">
                 <span class="mood-emoji">✳</span><span class="mood-name">Get things done</span> <span class="mood-count"><span class="mood-count-value">32</span> websites <b>↗</b></span>
                 <span class="mood-decoration">✦</span>
               </button>
-              <button class="mood-card mood-design" data-category="Design">
-                <span class="mood-emoji">◒</span><span class="mood-name">Make something</span> <span class="mood-count"><span class="mood-count-value">32</span> websites <b>↗</b></span>
-                <span class="mood-decoration">✿</span>
+              <button class="mood-card mood-gaming" data-category="Gaming">
+                <span class="mood-emoji">♢</span><span class="mood-name">Play a game</span> <span class="mood-count"><span class="mood-count-value">32</span> websites <b>↗</b></span>
+                <span class="mood-decoration">✧</span>
               </button>
               <button class="mood-card mood-learning" data-category="Learning">
                 <span class="mood-emoji">⌘</span><span class="mood-name">Learn a little</span> <span class="mood-count"><span class="mood-count-value">32</span> websites <b>↗</b></span>
                 <span class="mood-decoration">✳</span>
               </button>
-              <button class="mood-card mood-lifestyle" data-category="Lifestyle">
-                <span class="mood-emoji">✿</span><span class="mood-name">Feel inspired</span> <span class="mood-count"><span class="mood-count-value">32</span> websites <b>↗</b></span>
+              <button class="mood-card mood-entertainment" data-category="Entertainment">
+                <span class="mood-emoji">▶</span><span class="mood-name">Watch &amp; unwind</span> <span class="mood-count"><span class="mood-count-value">32</span> websites <b>↗</b></span>
                 <span class="mood-decoration">✦</span>
               </button>
             </div>
@@ -177,12 +173,12 @@
             </div>
             <div class="website-grid" id="website-grid"></div>
             <div class="view-all-wrap">
-              <button class="view-all-button" id="view-all">Show all websites <span>↓</span></button>
+              <button class="view-all-button" id="view-all">Show more <span>↓</span></button>
             </div>
             <div class="empty-state" id="empty-state" hidden>
-              <span>✿</span>
-              <h3>No websites found just yet</h3>
-              <p>Try a different search or explore another category.</p>
+              <span id="empty-icon">✿</span>
+              <h3 id="empty-title">No websites found just yet</h3>
+              <p id="empty-description">Try a different search or explore another category.</p>
               <button id="clear-filters">Show all websites</button>
             </div>
           </section>
