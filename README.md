@@ -2,8 +2,7 @@
 
 Webapps is Web-based discovery tools for finding niche sites worth bookmarking.
 
-[![Button Text](https://shields.io)](https://your-link-here.com)
-[![Live Demo](https://shields.io)](YOUR_LINK)
+[![GitHub](https://img.shields.io/badge/GitHub-Savage404E%2Fstreambert-181717?style=for-the-badge&logo=github)](https://github.com/Savage404E/streambert)
 
 ## Features
 
