@@ -1,8 +1,6 @@
 # Webapps
 
-Webapps is a responsive website directory for discovering useful web tools and services across work, learning, entertainment, and everyday life.
-
-The interface is inspired by app stores and includes trending recommendations, category browsing, search, sorting, saved websites, and light/dark themes.
+Webapps is Web-based discovery tools for finding niche sites worth bookmarking.
 
 ## Features
 
