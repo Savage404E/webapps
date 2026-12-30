@@ -1,24 +1,30 @@
-# Web Apps
+# Webapps
 
-Discover useful websites for work, learning, entertainment, and more.
+Webapps is a responsive website directory for discovering useful web tools and services across work, learning, entertainment, and everyday life.
 
-Web Apps is a Play Store-inspired directory featuring **559 websites across 15 categories**. Browse trending picks, search the catalog, and open sites directly.
-
-LIVE WEBSITE : https://savage404e.github.io/web-apps/
-
-## Demo Picture
-![Web Apps preview](https://raw.githubusercontent.com/Savage404E/web-apps/refs/heads/main/webapps.png)
+The interface is inspired by app stores and includes trending recommendations, category browsing, search, sorting, saved websites, and light/dark themes.
 
 ## Features
 
-- Browse websites by category
-- Search and sort the catalog
-- Save favorites and explore trending picks
-- Toggle between light and dark themes
-- Responsive layout for desktop and mobile
+- Search websites by name, category, or description
+- Sort the directory by popularity, newest additions, or name
+- Save favorite websites locally
+- Discover trending and featured websites
+- Use the responsive layout on desktop or mobile
 
-## Built with
+## Run locally
 
-HTML, CSS, and vanilla JavaScript.
+1. Download or clone this project.
+2. Open `index.html` in your browser.
 
-> Ratings and visit counts are sample values.
+For the closest production-like experience, serve the project directory with a local static server, for example:
+
+```bash
+python -m http.server 8000
+```
+
+Then open `http://localhost:8000`.
+
+---
+
+ENJOY
